@@ -5,6 +5,7 @@ export type GameStatus = 'idle' | 'running' | 'gameover'
 export type WinCondition = 'liquidation' | 'timeout'
 
 export interface Candle {
+  id: string
   time: number
   open: number
   high: number
@@ -14,9 +15,8 @@ export interface Candle {
 }
 
 export interface Player {
-  address: string // wallet fake para prototipo
-  doggy: number // DOGGY disponible
-  tokens: number // tokens del juego
+  doggy: number
+  tokens: number
   entryPrice: number | null
   pnl: number
   isLiquidated: boolean
@@ -28,20 +28,20 @@ export interface PowerupState {
   name: string
   desc: string
   cost: number
-  available: number // cuántos tiene disponibles
+  available: number
   onCooldown: boolean
   cooldownEndsAt: number | null
 }
 
 export interface TweetItem {
   id: string
-  handle: string
   avatar: string
+  handle: string
   verified: boolean
   text: string
-  sentiment: 'bullish' | 'bearish' | 'neutral'
-  timestamp: number
   likes: number
+  sentiment?: 'bullish' | 'bearish' | 'neutral'
+  timestamp?: number
 }
 
 export interface OnChainTx {
@@ -49,7 +49,7 @@ export interface OnChainTx {
   type: 'buy' | 'sell' | 'whale' | 'rug' | 'sniper'
   wallet: string
   amount: number
-  usdValue: number
+  usdValue?: number
   timestamp: number
 }
 
@@ -58,8 +58,8 @@ export interface PanicMessage {
   user: string
   userColor: string
   text: string
-  sentiment: 'pump' | 'dump' | 'rug' | 'neutral'
-  timestamp: number
+  sentiment?: 'pump' | 'dump' | 'rug' | 'neutral'
+  timestamp?: number
 }
 
 export interface GameState {
@@ -67,7 +67,7 @@ export interface GameState {
   betAmount: number
   tokenName: string
   tokenEmoji: string
-  duration: number // segundos
+  duration: number
   timeRemaining: number
   currentPrice: number
   priceDirection: PriceDirection
@@ -78,7 +78,7 @@ export interface GameState {
   onchain: OnChainTx[]
   panic: PanicMessage[]
   powerups: Record<PowerupId, PowerupState>
-  activeOverlay: null | 'blackout' | 'fakenews' | 'chartflip' | 'rugsignal'
+  activeOverlay: 'blackout' | 'fakenews' | 'chartflip' | 'rugsignal' | null
   chartFlipped: boolean
   winner: 'player' | 'rival' | null
   winCondition: WinCondition | null

@@ -1,19 +1,29 @@
 'use client'
 
-export default function TweetFeed() {
+import type { TweetItem } from '@/types/game'
+
+interface TweetFeedProps {
+  tweets: TweetItem[]
+}
+
+export default function TweetFeed({ tweets }: TweetFeedProps) {
   return (
     <div className="w-[200px] flex-shrink-0 bg-panel border-r border-purple/20 overflow-y-auto p-2 space-y-2">
-      <div className="text-xs text-gray-500 font-mono mb-2">CRYPTOX FEED</div>
+      <div className="text-xs text-gray-500 font-mono mb-2 sticky top-0 bg-panel">CRYPTOX FEED</div>
       
-      {/* Placeholder tweets */}
-      {[1, 2, 3].map((i) => (
-        <div key={i} className="bg-surface/50 p-2 rounded text-xs animate-slide-left" style={{ animationDelay: `${i * 100}ms` }}>
+      {tweets.map((tweet, i) => (
+        <div 
+          key={tweet.id} 
+          className="bg-surface/50 p-2 rounded text-xs animate-slide-left" 
+          style={{ animationDelay: `${i * 100}ms` }}
+        >
           <div className="flex items-center gap-1 mb-1">
-            <span>🇺🇸</span>
-            <span className="text-purple-400 font-mono">@DonaldTrompas</span>
-            {i === 1 && <span className="text-cyan">✓</span>}
+            <span>{tweet.avatar}</span>
+            <span className="text-purple-400 font-mono truncate">{tweet.handle}</span>
+            {tweet.verified && <span className="text-cyan">✓</span>}
           </div>
-          <p className="text-gray-300">ESTE TOKEN ES GRANDE, BIGLY. YO LO DIJE 🇺🇸</p>
+          <p className="text-gray-300 leading-tight">{tweet.text}</p>
+          <div className="text-gray-600 text-[10px] mt-1">❤️ {tweet.likes.toLocaleString()}</div>
         </div>
       ))}
     </div>

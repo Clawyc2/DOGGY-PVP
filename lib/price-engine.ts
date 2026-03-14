@@ -39,6 +39,7 @@ export function generateCandle(currentPrice: number, volatility: VolatilityType)
   const low = Math.min(open, close) * (1 - Math.random() * 0.015)
 
   return {
+    id: crypto.randomUUID(),
     time: Math.floor(Date.now() / 1000),
     open,
     high,
