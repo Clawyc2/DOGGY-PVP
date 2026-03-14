@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fuentes */
 @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Share+Tech+Mono&display=swap');
 
 :root {
@@ -10,19 +9,16 @@
   --font-mono: 'Share Tech Mono', monospace;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  background: #07070f;
-  color: #e8e8ff;
+html, body {
+  background: #0a0a0f;
+  color: #f1f1f1;
   font-family: 'Share Tech Mono', monospace;
   overflow: hidden;
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-/* Scrollbar degen */
-::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: #0d0d1a; }
-::-webkit-scrollbar-thumb { background: rgba(124,77,255,0.4); border-radius: 2px; }
-
-/* Borde estándar */
-.border-degen { border-color: rgba(124,77,255,0.2); }
+::-webkit-scrollbar { width: 0px; }
+input:focus { outline: none; }
+input[type="number"] { font-size: 16px; }
